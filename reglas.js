@@ -1,4 +1,4 @@
-const TITULO = "Marcador verdiblanco · Betis";
+const TITULO = "Cocina sin manos · Tortilla de patatas";
 
 function distancia(a, b) {
   return Math.hypot(a.x - b.x, a.y - b.y);
@@ -41,32 +41,38 @@ function interpretar(puntos) {
   return "ninguno";
 }
 
-let betis = 0;
-let rival = 0;
+const PASOS = [
+  "Pela 4 patatas y córtalas en láminas finas.",
+  "Pica media cebolla.",
+  "Fríe la patata y la cebolla en aceite a fuego medio unos 20 minutos.",
+  "Bate 6 huevos con una pizca de sal.",
+  "Escurre la patata y mézclala con el huevo. Deja reposar 5 minutos.",
+  "Cuaja la tortilla en la sartén 3 minutos por cada lado.",
+  "¡Listo! Sirve la tortilla.",
+];
+const INGREDIENTES = "4 patatas · 6 huevos · ½ cebolla · aceite de oliva · sal";
 
-function marcador() {
-  return "BETIS " + betis + " - " + rival + " RIVAL";
+let paso = 0;
+
+function textoPaso() {
+  return "PASO " + (paso + 1) + " DE " + PASOS.length + ": " + PASOS[paso];
 }
 
 const ACCIONES = {
   indice: () => {
-    betis++;
-    mostrar("⚽ ¡Gol del Betis! " + marcador(), "#00954C");
-    decir("¡Gol del Betis!");
+    if (paso < PASOS.length - 1) paso++;
+    mostrar(textoPaso(), "#D7261E");
+    decir("Paso " + (paso + 1) + ". Venga, que no tenemos todo el día");
   },
   paz: () => {
-    rival++;
-    mostrar("😬 Gol del rival. " + marcador(), "#7B7D7D");
-    decir("Gol del rival");
+    if (paso > 0) paso--;
+    mostrar(textoPaso(), "#111111");
+    decir("Volvemos al paso " + (paso + 1));
   },
-  abierta: () => {
-    mostrar("📋 " + marcador(), "#05592F");
-    decir("Betis " + betis + ", rival " + rival);
-  },
+  abierta: () => mostrar("INGREDIENTES: " + INGREDIENTES, "#B8860B"),
   "puño": () => {
-    betis = 0;
-    rival = 0;
-    mostrar("🔄 Partido nuevo. " + marcador(), "#1E8449");
-    decir("Empieza un partido nuevo");
+    paso = 0;
+    mostrar("¡DESDE EL PRINCIPIO! " + textoPaso(), "#7A0F0A");
+    decir("Esto se empieza otra vez desde cero");
   },
 };
