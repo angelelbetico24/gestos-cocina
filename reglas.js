@@ -1,4 +1,4 @@
-const TITULO = "Cocina sin manos · Tortilla de patatas";
+const TITULO = "Marcador verdiblanco · Betis";
 
 function distancia(a, b) {
   return Math.hypot(a.x - b.x, a.y - b.y);
@@ -31,7 +31,7 @@ function interpretar(puntos) {
   // anular 16 y meñique 20 por debajo de sus nudillos 14 y 18.
   if (indice && corazon && !anular && !menique) return "paz";
 
-  // SOLO EL ÍNDICE (señalar): punta del índice 8 por encima de su nudillo 6
+  // SOLO EL ÍNDICE: punta del índice 8 por encima de su nudillo 6
   // y corazón 12, anular 16 y meñique 20 doblados (por debajo de 10, 14 y 18).
   if (indice && !corazon && !anular && !menique) return "indice";
 
@@ -41,38 +41,32 @@ function interpretar(puntos) {
   return "ninguno";
 }
 
-const PASOS = [
-  "Pela 4 patatas y córtalas en láminas finas.",
-  "Pica media cebolla.",
-  "Fríe la patata y la cebolla en aceite a fuego medio unos 20 minutos.",
-  "Bate 6 huevos con una pizca de sal.",
-  "Escurre la patata y mézclala con el huevo. Deja reposar 5 minutos.",
-  "Cuaja la tortilla en la sartén 3 minutos por cada lado.",
-  "¡Listo! Sirve la tortilla.",
-];
-const INGREDIENTES = "4 patatas · 6 huevos · ½ cebolla · aceite de oliva · sal";
+let betis = 0;
+let rival = 0;
 
-let paso = 0;
-
-function textoPaso() {
-  return "Paso " + (paso + 1) + " de " + PASOS.length + ": " + PASOS[paso];
+function marcador() {
+  return "BETIS " + betis + " - " + rival + " RIVAL";
 }
 
 const ACCIONES = {
   indice: () => {
-    if (paso < PASOS.length - 1) paso++;
-    mostrar("☝️ " + textoPaso(), "#2E5597");
-    decir("Paso " + (paso + 1));
+    betis++;
+    mostrar("⚽ ¡Gol del Betis! " + marcador(), "#00954C");
+    decir("¡Gol del Betis!");
   },
   paz: () => {
-    if (paso > 0) paso--;
-    mostrar("✌️ " + textoPaso(), "#7D3C98");
-    decir("Volvemos al paso " + (paso + 1));
+    rival++;
+    mostrar("😬 Gol del rival. " + marcador(), "#7B7D7D");
+    decir("Gol del rival");
   },
-  abierta: () => mostrar("✋ Ingredientes: " + INGREDIENTES, "#2E8B57"),
+  abierta: () => {
+    mostrar("📋 " + marcador(), "#05592F");
+    decir("Betis " + betis + ", rival " + rival);
+  },
   "puño": () => {
-    paso = 0;
-    mostrar("✊ Receta reiniciada. " + textoPaso(), "#C0392B");
-    decir("Empezamos de nuevo");
+    betis = 0;
+    rival = 0;
+    mostrar("🔄 Partido nuevo. " + marcador(), "#1E8449");
+    decir("Empieza un partido nuevo");
   },
 };
